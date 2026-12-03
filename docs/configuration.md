@@ -36,7 +36,7 @@ Configure options under the `uTPro:MailHub` key in `appsettings.json`:
 - **Values**: `"Log"` | `"Queue"`
 - **Description**:
   - `"Log"`: Intercepts `IEmailSender`, dispatches immediately via SMTP, and records the delivery outcome (`Sent` or `Error`).
-  - `"Queue"`: Future extension mode allowing asynchronous background queue processing.
+  - `"Queue"`: Reserved for a future release (asynchronous background queue processing). Currently sends directly in `"Log"` mode.
 
 ### `StoreBody`
 - **Type**: `bool`
@@ -47,9 +47,24 @@ Configure options under the `uTPro:MailHub` key in `appsettings.json`:
 ### `RetentionDays`
 - **Type**: `int`
 - **Default**: `30`
-- **Description**: Number of days completed logs (`Sent`, `Error`, `Cancelled`) are kept in the database. Logs older than this threshold are purged during cleanup. Setting to `0` disables cleanup.
+- **Description**: Number of days completed logs (`Sent`, `Error`, `Cancelled`) are kept in the database. Logs older than this threshold are purged when retention cleanup is triggered via the backoffice / Management API (`POST .../retention/cleanup`) or `IMailHubService.RunRetentionCleanupAsync()`. Setting to `0` disables cleanup.
 
-### `MaxRetry`
+### `MaxRetry` *(reserved for future queue mode)*
 - **Type**: `int`
 - **Default**: `3`
-- **Description**: Maximum number of attempts tracked when resending emails from the dashboard.
+- **Description**: Reserved for future queue mode. Maximum number of retry attempts for failed deliveries.
+
+### `RetryDelaySeconds` *(reserved for future queue mode)*
+- **Type**: `int`
+- **Default**: `60`
+- **Description**: Reserved for future queue mode. Delay in seconds between successive retry attempts.
+
+### `ProcessIntervalSeconds` *(reserved for future queue mode)*
+- **Type**: `int`
+- **Default**: `30`
+- **Description**: Reserved for future queue mode. Polling interval in seconds for background queue processing.
+
+### `ProcessingTimeoutSeconds` *(reserved for future queue mode)*
+- **Type**: `int`
+- **Default**: `300`
+- **Description**: Reserved for future queue mode. Timeout in seconds before a stuck processing item is reclaimed.

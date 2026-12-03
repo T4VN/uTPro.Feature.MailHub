@@ -64,7 +64,9 @@ GET /umbraco/management/api/v1/utpro/mailhub/items?status={status}&searchTerm={t
 - `status` (string, optional): `"Sent"` | `"Error"` | `"Processing"` | `"Queued"`
 - `searchTerm` (string, optional): Searches within `Subject`, `ToAddresses`, `FromAddress`, and `LastError`.
 - `recipient` (string, optional): Filters recipients by email or domain.
+- `domain` (string, optional): Filters by recipient domain (e.g. `gmail.com`).
 - `emailType` (string, optional): Exact match on the `emailType` parameter passed to `SendAsync`.
+- `source` (string, optional): Filters by email log source (e.g. `Decorator`).
 - `fromDate` (ISO-8601, optional): Cutoff start time.
 - `toDate` (ISO-8601, optional): Cutoff end time.
 - `page` (integer, default: `1`): Page number (1-based).
